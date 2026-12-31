@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Lab.Properties
+namespace Lab3.Properties
 {
 
 

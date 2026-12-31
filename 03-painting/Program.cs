@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace Lab
+namespace Lab3
 {
     static class Program
     {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 
@@ -45,38 +45,6 @@ namespace Lab2
             states = new Stack<TurtleState>();
         }
 
-        public Color PenColor
-        {
-            get
-            {
-                return pen.Color;
-            }
-
-            set
-            {
-                pen = new Pen(value, pen.Width);
-            }
-        }
-
-        public float PenWidth
-        {
-            get
-            {
-                return pen.Width;
-            }
-
-            set
-            {
-                if (value < MIN_PEN_WIDTH)
-                    throw new IndexOutOfRangeException();
-
-                if (value > MAX_PEN_WIDTH)
-                    throw new IndexOutOfRangeException();
-
-                pen.Width = value;
-            }
-        }
-
         public int TrailLen
         {
             get
@@ -87,28 +55,12 @@ namespace Lab2
             set
             {
                 if (value < MIN_TRAIL_LEN)
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(value));
 
                 if (value > MAX_TRAIL_LEN)
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(value));
 
                 trailLen = value;
-            }
-        }
-
-        public double CurrAngle
-        {
-            get
-            {
-                return state.Angle;
-            }
-        }
-
-        public PointF CurrPoint
-        {
-            get
-            {
-                return state.Point;
             }
         }
 

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Web.Core.Tests/Web.Core.Tests.csproj" />
+  <Project Path="Web.Core/Web.Core.csproj" />
+  <Project Path="Web.FractalTrees/Web.FractalTrees.csproj" />
+  <Project Path="Web.ImageProcessing/Web.ImageProcessing.csproj" />
+  <Project Path="Web.Painting/Web.Painting.csproj" />
+</Solution>

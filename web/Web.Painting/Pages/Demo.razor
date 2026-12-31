@@ -1,0 +1,219 @@
+@page "/demo"
+@using Microsoft.JSInterop
+@using Web.Core.Imaging
+@using Web.Core.Raster
+@using Web.Core.Ui
+@inject IJSRuntime JS
+
+<PageTitle>@T("Painting primitives", "Построение и закрашивание фигур")</PageTitle>
+
+<h1>@T("Painting primitives", "Построение и закрашивание фигур")</h1>
+
+<p>@T("Bresenham line/circle, parametric curves and flood fills, ported from the 2018 coursework Lab 3.", "Прямая и окружность Брезенхема, параметрические кривые, заливки — порт курсовой лабы 3 (2018).")</p>
+
+<div class="toolbar">
+    <label>@T("Tool", "Инструмент")
+        <select @bind="tool">
+            <option value="@Tool.Brush">@T("Brush", "Кисть")</option>
+            <option value="@Tool.Line">@T("Line", "Прямая")</option>
+            <option value="@Tool.Circle">@T("Circle", "Окружность")</option>
+            <option value="@Tool.Curve">@T("Curve", "Кривая")</option>
+            <option value="@Tool.Fill">@T("Fill", "Заливка")</option>
+        </select>
+    </label>
+    <label>@T("Size", "Пиксель")
+        <select @bind="size">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+        </select>
+    </label>
+    <label>@T("Color", "Цвет") <input type="color" @bind="hex" /></label>
+    @if (tool == Tool.Fill)
+    {
+        <label>@T("Fill mode", "Режим заливки")
+            <select @bind="fillMode">
+                <option value="@FillMode.Safe">@T("Safe (iterative)", "Безопасный (итеративный)")</option>
+                <option value="@FillMode.Classic">@T("Classic (2018 original)", "Классический (оригинал 2018)")</option>
+            </select>
+        </label>
+        @if (fillMode == FillMode.Classic)
+        {
+            <span style="color:#a60">@T("Original limits: never fills row/column 0 and the last border.", "Ограничения оригинала: не закрашивает 0-ю строку/колонку и последнюю кайму.")</span>
+        }
+    }
+    @if (tool == Tool.Curve)
+    {
+        <label>R1 <input type="range" min="0" max="120" step="5" @bind="r1" />@r1</label>
+        <label>R2 <input type="range" min="0" max="120" step="5" @bind="r2" />@r2</label>
+        <label>W1 <input type="range" min="0" max="9" @bind="w1" />@w1</label>
+        <label>W2 <input type="range" min="0" max="9" @bind="w2" />@w2</label>
+    }
+    <button class="btn" @onclick="Clear">@T("Clear", "Очистить")</button>
+    <button class="btn" @onclick="Save">@T("Save PNG", "Сохранить PNG")</button>
+    <button class="btn btn-ghost" @onclick="() => ru = !ru">@(ru ? "EN" : "RU")</button>
+</div>
+
+<canvas id="board" width="@W" height="@H" style="border:1px solid #ddd;touch-action:none;background:#fff"
+        @onpointerdown="OnDown" @onpointermove="OnMove" @onpointerup="OnUp"></canvas>
+
+@code {
+    private enum Tool { Brush, Line, Circle, Curve, Fill }
+    private enum FillMode { Safe, Classic }
+
+    private const int W = 480;
+    private const int H = 360;
+
+    private PixelImage committed = null!;
+    private PixelImage frame = null!;
+    private IJSObjectReference? module;
+    private bool drawing;
+    private int sx, sy, ex, ey;
+
+    private Tool tool = Tool.Brush;
+    private FillMode fillMode = FillMode.Safe;
+    private int size = 1;
+    private string hex = "#000000";
+    private int r1 = 80, r2 = 40, w1 = 3, w2 = 4;
+    private bool ru;
+
+    private string T(string en, string ruText) => Loc.Pick(ru, en, ruText);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/paintInterop.js");
+        committed = WhiteBoard();
+        frame = committed.Clone();
+        await Render();
+    }
+
+    private static PixelImage WhiteBoard()
+    {
+        var img = new PixelImage(W, H);
+        for (int i = 0; i < img.Rgba.Length; i += 4)
+        {
+            img.Rgba[i] = 255; img.Rgba[i + 1] = 255; img.Rgba[i + 2] = 255; img.Rgba[i + 3] = 255;
+        }
+        return img;
+    }
+
+    private Rgb Color()
+    {
+        var c = (hex.Length == 7 ? hex : "#000000")[1..];
+        return new(
+            Convert.ToByte(c[0..2], 16),
+            Convert.ToByte(c[2..4], 16),
+            Convert.ToByte(c[4..6], 16));
+    }
+
+    private void OnDown(PointerEventArgs e)
+    {
+        sx = ex = (int)e.OffsetX;
+        sy = ey = (int)e.OffsetY;
+
+        if (tool == Tool.Fill)
+        {
+            var old = At(committed, sx, sy);
+            var newC = Color();
+            if (old == newC) return;
+
+            if (fillMode == FillMode.Safe) FloodFill.Safe(committed, sx, sy, old, newC);
+            else FloodFill.Classic(committed, sx, sy, old, newC);
+
+            frame = committed.Clone();
+            _ = Render();
+            return;
+        }
+
+        drawing = true;
+        frame = committed.Clone();
+    }
+
+    private void OnMove(PointerEventArgs e)
+    {
+        if (!drawing) return;
+        ex = (int)e.OffsetX;
+        ey = (int)e.OffsetY;
+
+        frame = committed.Clone();
+        var color = Color();
+
+        switch (tool)
+        {
+            case Tool.Brush:
+                Stamp(frame, ex, ey, color);
+                break;
+            case Tool.Line:
+                var linePts = new List<(int, int)>();
+                RasterDrawing.AddLine(linePts, sx, sy, ex, ey);
+                foreach (var (px, py) in linePts) Stamp(frame, px, py, color);
+                break;
+            case Tool.Circle:
+                int r = (int)Math.Round(Math.Sqrt(Math.Pow(ex - sx, 2) + Math.Pow(ey - sy, 2)));
+                var circlePts = new List<(int, int)>();
+                RasterDrawing.AddCircle(circlePts, sx, sy, r);
+                foreach (var (px, py) in circlePts) Stamp(frame, px, py, color);
+                break;
+            case Tool.Curve:
+                foreach (var (px, py) in CurvePoints(ex, ey)) Stamp(frame, px, py, color);
+                break;
+        }
+
+        _ = Render();
+    }
+
+    private void OnUp(PointerEventArgs e)
+    {
+        if (!drawing) return;
+        drawing = false;
+        committed = frame.Clone();
+    }
+
+    private List<(int X, int Y)> CurvePoints(int x0, int y0)
+    {
+        var pts = new List<(int, int)>();
+        RasterDrawing.AddCurve(pts, x0, y0, r1, r2, w1, w2);
+        return pts;
+    }
+
+    private void Stamp(PixelImage img, int x, int y, Rgb c)
+    {
+        for (int dy = 0; dy < Math.Max(1, size); dy++)
+        {
+            for (int dx = 0; dx < Math.Max(1, size); dx++)
+            {
+                int px = x + dx, py = y + dy;
+                if (px < 0 || py < 0 || px >= img.Width || py >= img.Height) continue;
+                var (_, _, _, a) = img[px, py];
+                img[px, py] = (c.R, c.G, c.B, a);
+            }
+        }
+    }
+
+    private static Rgb At(PixelImage img, int x, int y)
+    {
+        if (x < 0 || y < 0 || x >= img.Width || y >= img.Height) return new(255, 255, 255);
+        var (r, g, b, _) = img[x, y];
+        return new(r, g, b);
+    }
+
+    private async Task Render()
+    {
+        if (module is null) return;
+        await module.InvokeVoidAsync("show", "board", W, H, frame.Rgba);
+    }
+
+    private async Task Save()
+    {
+        if (module is null) return;
+        await module.InvokeVoidAsync("downloadPng", "board", "painting.png");
+    }
+
+    private void Clear()
+    {
+        committed = WhiteBoard();
+        frame = committed.Clone();
+        _ = Render();
+    }
+}
