@@ -32,10 +32,10 @@
             this.rbStepLen2 = new System.Windows.Forms.RadioButton();
             ((System.ComponentModel.ISupportInitialize)(this.pb)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // btnBuild
-            // 
-            this.btnBuild.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.btnBuild.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBuild.Location = new System.Drawing.Point(12, 406);
             this.btnBuild.Name = "btnBuild";
@@ -44,11 +44,11 @@
             this.btnBuild.Text = "построить";
             this.btnBuild.UseVisualStyleBackColor = true;
             this.btnBuild.Click += new System.EventHandler(this.btnBuild_Click);
-            // 
+            //
             // pb
-            // 
-            this.pb.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.pb.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pb.BackColor = System.Drawing.Color.White;
             this.pb.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -59,10 +59,10 @@
             this.pb.TabIndex = 2;
             this.pb.TabStop = false;
             this.pb.Paint += new System.Windows.Forms.PaintEventHandler(this.pb_Paint);
-            // 
+            //
             // rbStepLen1
-            // 
-            this.rbStepLen1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.rbStepLen1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rbStepLen1.AutoSize = true;
             this.rbStepLen1.Checked = true;
@@ -74,10 +74,10 @@
             this.rbStepLen1.Text = "длина шага 3";
             this.rbStepLen1.UseVisualStyleBackColor = true;
             this.rbStepLen1.CheckedChanged += new System.EventHandler(this.rbStepLen1_CheckedChanged);
-            // 
+            //
             // rbStepLen2
-            // 
-            this.rbStepLen2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.rbStepLen2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rbStepLen2.AutoSize = true;
             this.rbStepLen2.Location = new System.Drawing.Point(103, 383);
@@ -87,9 +87,9 @@
             this.rbStepLen2.Text = "длина шага 5";
             this.rbStepLen2.UseVisualStyleBackColor = true;
             this.rbStepLen2.CheckedChanged += new System.EventHandler(this.rbStepLen2_CheckedChanged);
-            // 
+            //
             // Form
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using System.Drawing;
 
@@ -116,7 +116,7 @@ namespace Lab4
                     pbNewImage.Image = null;
                 }
 
-                tbMonochromeThreshold.Text = threshold1.ToString();
+                tbDetectEdgesThreshold.Text = threshold2.ToString();
                 MessageBox.Show("Введите значение от 0 до 255", "Ошибка");
             }
         }

@@ -1,0 +1,102 @@
+@page "/"
+@using Microsoft.JSInterop
+@using Web.Core.Imaging
+@using Web.Core.Ui
+@inject IJSRuntime JS
+
+<PageTitle>@T("Image processing", "Обработка изображений")</PageTitle>
+
+<h1>@T("Image processing", "Обработка изображений")</h1>
+
+<p>@T("Grayscale (BT.601), monochrome thresholding, edge detector — ported from the 2018 coursework Lab 4. Files are decoded and processed entirely in your browser.", "Оттенки серого (BT.601), пороговая монохромизация, детектор границ — порт курсовой лабы 4 (2018). Файлы декодируются и обрабатываются прямо в браузере.")</p>
+
+<div class="toolbar">
+    <button class="btn" @onclick="PickFile">@T("Choose image…", "Выбрать изображение…")</button>
+    <label>@T("Algorithm", "Алгоритм")
+        <select @bind="alg">
+            <option value="@Algorithm.Grayscale">@T("Grayscale", "Оттенки серого")</option>
+            <option value="@Algorithm.Monochrome">@T("Monochrome", "Ч/б порог")</option>
+            <option value="@Algorithm.DetectEdges">@T("Edges", "Границы")</option>
+        </select>
+    </label>
+    @if (alg != Algorithm.Grayscale)
+    {
+        <label>@T("Threshold", "Порог") <input style="width:5rem" type="number" min="0" max="255" @bind="threshold" /></label>
+    }
+    <button class="btn" disabled="@(original is null)" @onclick="Apply">@T("Apply", "Применить")</button>
+    <button class="btn" disabled="@(result is null)" @onclick="Save">@T("Save JPEG", "Сохранить JPEG")</button>
+    <button class="btn btn-ghost" @onclick="() => ru = !ru">@(ru ? "EN" : "RU")</button>
+</div>
+
+@if (error is not null)
+{
+    <p style="color:#b00">@error</p>
+}
+
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <div><p>@T("Original", "Оригинал")</p><canvas id="old-canvas" width="0" height="0" style="max-width:100%;border:1px solid #ddd"></canvas></div>
+    <div><p>@T("Result", "Результат")</p><canvas id="new-canvas" width="0" height="0" style="max-width:100%;border:1px solid #ddd"></canvas></div>
+</div>
+
+@code {
+    private enum Algorithm { Grayscale, Monochrome, DetectEdges }
+
+    private sealed record PickedImage(int Width, int Height, byte[] Rgba, bool TooLarge);
+
+    private IJSObjectReference? module;
+    private PixelImage? original;
+    private PixelImage? result;
+    private Algorithm alg = Algorithm.Grayscale;
+    private int threshold = 100;
+    private bool ru;
+    private string? error;
+
+    private string T(string en, string ruText) => Loc.Pick(ru, en, ruText);
+
+    private async Task PickFile()
+    {
+        error = null;
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/imageInterop.js");
+        var picked = await module.InvokeAsync<PickedImage>("pickImage");
+        if (picked is null) return;
+        if (picked.TooLarge)
+        {
+            error = T("File is larger than 12 MB.", "Файл больше 12 МБ.");
+            return;
+        }
+
+        original = new PixelImage(picked.Width, picked.Height, picked.Rgba);
+        result = null;
+
+        await module.InvokeVoidAsync("show", "old-canvas", original.Width, original.Height, original.Rgba);
+    }
+
+    private async Task Apply()
+    {
+        if (original is null) return;
+        result = original.Clone();
+        var t = (byte)Math.Clamp(threshold, 0, 255);
+
+        switch (alg)
+        {
+            case Algorithm.Grayscale: ImageOps.Grayscale(result); break;
+            case Algorithm.Monochrome: ImageOps.Monochrome(result, t); break;
+            case Algorithm.DetectEdges: ImageOps.DetectEdges(result, t); break;
+        }
+
+        await Show("new-canvas", result);
+    }
+
+    private async Task Save()
+    {
+        if (module is null || result is null) return;
+        await module.InvokeVoidAsync("downloadJpeg", "new-canvas", "result.jpg");
+    }
+
+    private async Task Show(string id, PixelImage img)
+    {
+        if (module is null) return;
+        await module.InvokeVoidAsync("show", id, img.Width, img.Height, img.Rgba);
+    }
+
+}

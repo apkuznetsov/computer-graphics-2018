@@ -1,0 +1,86 @@
+@page "/"
+@using System.Globalization
+@using System.Text
+@using Web.Core.Lsystems
+@using Web.Core.Ui
+
+<PageTitle>@T("Fractal trees", "Фрактальные деревья")</PageTitle>
+
+<h1>@T("Fractal trees (L-systems)", "Фрактальные деревья (L-системы)")</h1>
+
+<p>@T("Iterative grammar expands a branch rule; a turtle turns the code into line segments.", "Итеративная грамматика разворачивает правило ветвления; черепашка превращает код в отрезки.")</p>
+
+<div class="toolbar">
+    <label>@T("Step", "Шаг"): @step</label>
+    <input type="range" min="0" max="@UiMaxSteps" step="1" @bind="step" />
+    <label>@T("Segment length", "Длина шага")</label>
+    <select @bind="trailLen">
+        <option value="5">5</option>
+        <option value="10">10</option>
+    </select>
+    <button class="btn" @onclick="Build">@T("Build", "Построить")</button>
+    <button class="btn btn-ghost" @onclick="ToggleLang">@(ru ? "EN" : "RU")</button>
+</div>
+
+@if (pathData is not null)
+{
+    <p>@T("Segments", "Отрезки"): @segmentCount</p>
+    <svg viewBox="@viewBox" width="100%" style="max-height:600px;background:#fff;border:1px solid #ddd">
+        <path d="@pathData" stroke="#000" fill="none" stroke-width="1" />
+    </svg>
+}
+else
+{
+    <p><em>@T("Press Build.", "Нажмите «Построить».")</em></p>
+}
+
+@T("Browser demos cap the step at 4 (the desktop original went up to 7).", "В браузерной демо шаг ограничен 4 (в оригинале — до 7).")
+
+@code {
+    // Rendering cap for the browser; the original desktop app allowed up to Grammar.MaxSteps.
+    private const int UiMaxSteps = 4;
+
+    private int step = 4;
+    private int trailLen = Turtle.MinTrailLen;
+    private bool ru;
+    private string? pathData;
+    private string? viewBox;
+    private int segmentCount;
+
+    private string T(string en, string ruText) => Loc.Pick(ru, en, ruText);
+
+    private void ToggleLang() => ru = !ru;
+
+    private void Build()
+    {
+        var grammar = Grammar.CreateDefault();
+        grammar.Step = Math.Clamp(step, 0, UiMaxSteps);
+
+        var turtle = new Turtle { TrailLen = trailLen };
+        var segments = turtle.Draw(grammar, 0, 0, Turtle.North);
+        segmentCount = segments.Count;
+
+        double minX = double.MaxValue, minY = double.MaxValue;
+        double maxX = double.MinValue, maxY = double.MinValue;
+        foreach (var s in segments)
+        {
+            minX = Math.Min(minX, Math.Min(s.X1, s.X2));
+            maxX = Math.Max(maxX, Math.Max(s.X1, s.X2));
+            minY = Math.Min(minY, Math.Min(s.Y1, s.Y2));
+            maxY = Math.Max(maxY, Math.Max(s.Y1, s.Y2));
+        }
+
+        const double pad = 12;
+        viewBox = string.Create(CultureInfo.InvariantCulture,
+            $"{minX - pad} {minY - pad} {(maxX - minX) + 2 * pad} {(maxY - minY) + 2 * pad}");
+
+        var sb = new StringBuilder(segments.Count * 24);
+        foreach (var s in segments)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"M{F(s.X1)} {F(s.Y1)}L{F(s.X2)} {F(s.Y2)}");
+        }
+        pathData = sb.ToString();
+
+        static string F(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+    }
+}

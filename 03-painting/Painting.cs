@@ -1,10 +1,10 @@
 ﻿using System.Drawing;
 
-namespace Lab
+namespace Lab3
 {
     public static class Painting
     {
-        public static void PaintWithModedRecursivePrimingAlg(Bitmap image, Color oldColor, Color newColor, int x, int y)
+        public static void PaintWithModifiedRecursivePrimingAlg(Bitmap image, Color oldColor, Color newColor, int x, int y)
         {
             image.SetPixel(x, y, newColor); // закрашиваем текущий пиксел
 
@@ -34,7 +34,7 @@ namespace Lab
             bool isRightmost = false;
             bool isLeftmost = false;
 
-            // проверяем отрезок между левой и правой точкой сверху и снизу: 
+            // проверяем отрезок между левой и правой точкой сверху и снизу:
             if (y > 0 && y + 1 < image.Height)  // проверяем выход за границу y
             {
                 for (i = xLeft; i <= xRight; i++)
@@ -48,7 +48,7 @@ namespace Lab
                     {
                         if (isRightmost)        // если цвет не подходит и isRightmost -- это правая граница и вызываем в ней рекурсию
                         {
-                            PaintWithModedRecursivePrimingAlg(image, oldColor, newColor, i - 1, y + 1);
+                            PaintWithModifiedRecursivePrimingAlg(image, oldColor, newColor, i - 1, y + 1);
                             isRightmost = false;
                         }
                     }
@@ -61,7 +61,7 @@ namespace Lab
                     {
                         if (isLeftmost)
                         {
-                            PaintWithModedRecursivePrimingAlg(image, oldColor, newColor, i - 1, y - 1);
+                            PaintWithModifiedRecursivePrimingAlg(image, oldColor, newColor, i - 1, y - 1);
                             isLeftmost = false;
                         }
                     }
@@ -70,11 +70,11 @@ namespace Lab
 
             //  в конце мы проверяем, если флаги true -- значит есть отрезок, в котором не дошли до крайних правой и левой точек:
             if (isRightmost)
-                PaintWithModedRecursivePrimingAlg(image, oldColor, newColor, xRight, y + 1); // в зависимости от флага запускаем процедуру сверху или снизу
+                PaintWithModifiedRecursivePrimingAlg(image, oldColor, newColor, xRight, y + 1); // в зависимости от флага запускаем процедуру сверху или снизу
             if (isLeftmost)
-                PaintWithModedRecursivePrimingAlg(image, oldColor, newColor, xRight, y - 1);
+                PaintWithModifiedRecursivePrimingAlg(image, oldColor, newColor, xRight, y - 1);
         }
-   
+
         public static void PaintWithRecursivePrimingAlg(Bitmap image, Color oldColor, Color newColor, int x, int y)
         {
             image.SetPixel(x, y, newColor);
@@ -82,9 +82,9 @@ namespace Lab
             //  для точек сверху, снизу, слева, справа от текущей:
             for (int i = -1; i <= 1; i += 2)
             {
-                if ((x + i - 1 > 0) && 
-                    (x + i + 1 < image.Width) && 
-                    (y + i - 1 > 0) && 
+                if ((x + i - 1 > 0) &&
+                    (x + i + 1 < image.Width) &&
+                    (y + i - 1 > 0) &&
                     (y + i + 1 < image.Height))
                 {
                     if ((image.GetPixel(x + i, y).ToArgb() == oldColor.ToArgb()))
