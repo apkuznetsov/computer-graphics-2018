@@ -16,8 +16,7 @@ the original C# WinForms sources ship in the same repository.
 [Lab 3 — Painting](https://apkuznetsov.github.io/computer-graphics-2018/lab-03-painting/) ·
 [Lab 4 — Image processing](https://apkuznetsov.github.io/computer-graphics-2018/lab-04-image-processing/)
 
-Each demo opens on a placeholder home page; click **Demo** in the sidebar to start. Every demo has an
-**EN/RU** interface switch.
+Every demo has an **EN/RU** interface switch.
 
 ## What this is
 
@@ -119,10 +118,9 @@ The demos are static client-side apps: no server API, no authentication, no role
 | URL / route | Serves | Required rights |
 |---|---|---|
 | `/computer-graphics-2018/` | landing page with demo links | none (public) |
-| `/computer-graphics-2018/lab-02-fractal-trees/` | Lab 2 app shell, Home page | none (public) |
-| `/computer-graphics-2018/lab-03-painting/` | Lab 3 app shell, Home page | none (public) |
-| `/computer-graphics-2018/lab-04-image-processing/` | Lab 4 app shell, Home page | none (public) |
-| in-app route `demo` | the lab screen (reached via sidebar) | none — client-side route; GitHub Pages does not serve it as a URL |
+| `/computer-graphics-2018/lab-02-fractal-trees/` | Lab 2 demo | none (public) |
+| `/computer-graphics-2018/lab-03-painting/` | Lab 3 demo | none (public) |
+| `/computer-graphics-2018/lab-04-image-processing/` | Lab 4 demo | none (public) |
 | in-app route `not-found` | fallback page | none |
 
 ## Project structure
