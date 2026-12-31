@@ -37,13 +37,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbOldImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbNewImage)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // openFileDialog1
-            // 
+            //
             this.openFileDialog1.FileName = "openFileDialog1";
-            // 
+            //
             // btnOpenAndConvertImage
-            // 
+            //
             this.btnOpenAndConvertImage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnOpenAndConvertImage.Location = new System.Drawing.Point(9, 460);
             this.btnOpenAndConvertImage.MaximumSize = new System.Drawing.Size(0, 25);
@@ -54,9 +54,9 @@
             this.btnOpenAndConvertImage.Text = "Открыть и преоборазовать";
             this.btnOpenAndConvertImage.UseVisualStyleBackColor = true;
             this.btnOpenAndConvertImage.Click += new System.EventHandler(this.btnOpenAndConvertImage_Click);
-            // 
+            //
             // btnSaveImage
-            // 
+            //
             this.btnSaveImage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSaveImage.Location = new System.Drawing.Point(507, 460);
             this.btnSaveImage.MaximumSize = new System.Drawing.Size(0, 25);
@@ -67,10 +67,10 @@
             this.btnSaveImage.Text = "Сохранить";
             this.btnSaveImage.UseVisualStyleBackColor = true;
             this.btnSaveImage.Click += new System.EventHandler(this.btnSaveImage_Click);
-            // 
+            //
             // rbGrayscale
-            // 
-            this.rbGrayscale.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            //
+            this.rbGrayscale.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.rbGrayscale.AutoSize = true;
             this.rbGrayscale.Checked = true;
@@ -82,10 +82,10 @@
             this.rbGrayscale.Text = "В оттенки серого";
             this.rbGrayscale.UseVisualStyleBackColor = true;
             this.rbGrayscale.CheckedChanged += new System.EventHandler(this.rbGrayscale_CheckedChanged);
-            // 
+            //
             // rbMonochrome
-            // 
-            this.rbMonochrome.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            //
+            this.rbMonochrome.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.rbMonochrome.AutoSize = true;
             this.rbMonochrome.Location = new System.Drawing.Point(125, 19);
@@ -95,10 +95,10 @@
             this.rbMonochrome.Text = "В монохромное";
             this.rbMonochrome.UseVisualStyleBackColor = true;
             this.rbMonochrome.CheckedChanged += new System.EventHandler(this.rbMonochrome_CheckedChanged);
-            // 
+            //
             // rbDetectEdges
-            // 
-            this.rbDetectEdges.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            //
+            this.rbDetectEdges.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.rbDetectEdges.AutoSize = true;
             this.rbDetectEdges.Location = new System.Drawing.Point(270, 19);
@@ -108,10 +108,10 @@
             this.rbDetectEdges.Text = "Выделение контуров";
             this.rbDetectEdges.UseVisualStyleBackColor = true;
             this.rbDetectEdges.CheckedChanged += new System.EventHandler(this.rbDetectEdges_CheckedChanged);
-            // 
+            //
             // gbSettings
-            // 
-            this.gbSettings.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.gbSettings.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gbSettings.Controls.Add(this.tbDetectEdgesThreshold);
             this.gbSettings.Controls.Add(this.tbMonochromeThreshold);
@@ -126,9 +126,9 @@
             this.gbSettings.TabIndex = 0;
             this.gbSettings.TabStop = false;
             this.gbSettings.Text = "Преобразования";
-            // 
+            //
             // tbDetectEdgesThreshold
-            // 
+            //
             this.tbDetectEdgesThreshold.Location = new System.Drawing.Point(407, 19);
             this.tbDetectEdgesThreshold.MaxLength = 3;
             this.tbDetectEdgesThreshold.Name = "tbDetectEdgesThreshold";
@@ -136,9 +136,9 @@
             this.tbDetectEdgesThreshold.TabIndex = 7;
             this.tbDetectEdgesThreshold.Text = "100";
             this.tbDetectEdgesThreshold.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbDetectEdgesThreshold_KeyPress);
-            // 
+            //
             // tbMonochromeThreshold
-            // 
+            //
             this.tbMonochromeThreshold.Location = new System.Drawing.Point(235, 19);
             this.tbMonochromeThreshold.MaxLength = 3;
             this.tbMonochromeThreshold.Name = "tbMonochromeThreshold";
@@ -146,26 +146,26 @@
             this.tbMonochromeThreshold.TabIndex = 5;
             this.tbMonochromeThreshold.Text = "100";
             this.tbMonochromeThreshold.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbMonochromeThreshold_KeyPress);
-            // 
+            //
             // splitContainer
-            // 
-            this.splitContainer.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.splitContainer.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.splitContainer.IsSplitterFixed = true;
             this.splitContainer.Location = new System.Drawing.Point(9, 9);
             this.splitContainer.Margin = new System.Windows.Forms.Padding(0);
             this.splitContainer.MinimumSize = new System.Drawing.Size(405, 200);
             this.splitContainer.Name = "splitContainer";
-            // 
+            //
             // splitContainer.Panel1
-            // 
+            //
             this.splitContainer.Panel1.Controls.Add(this.pbOldImage);
             this.splitContainer.Panel1.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.splitContainer.Panel1MinSize = 200;
-            // 
+            //
             // splitContainer.Panel2
-            // 
+            //
             this.splitContainer.Panel2.Controls.Add(this.pbNewImage);
             this.splitContainer.Panel2.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.splitContainer.Panel2MinSize = 200;
@@ -174,11 +174,11 @@
             this.splitContainer.SplitterDistance = 343;
             this.splitContainer.SplitterWidth = 5;
             this.splitContainer.TabIndex = 9;
-            // 
+            //
             // pbOldImage
-            // 
-            this.pbOldImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.pbOldImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pbOldImage.BackColor = System.Drawing.Color.White;
             this.pbOldImage.Location = new System.Drawing.Point(0, 0);
@@ -187,11 +187,11 @@
             this.pbOldImage.Size = new System.Drawing.Size(343, 386);
             this.pbOldImage.TabIndex = 0;
             this.pbOldImage.TabStop = false;
-            // 
+            //
             // pbNewImage
-            // 
-            this.pbNewImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.pbNewImage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pbNewImage.BackColor = System.Drawing.Color.White;
             this.pbNewImage.Location = new System.Drawing.Point(0, 0);
@@ -200,9 +200,9 @@
             this.pbNewImage.Size = new System.Drawing.Size(342, 386);
             this.pbNewImage.TabIndex = 1;
             this.pbNewImage.TabStop = false;
-            // 
+            //
             // Form1
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(716, 497);

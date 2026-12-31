@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Windows.Forms;
-using System.Collections.Generic;
 using System.Drawing;
 
 namespace Lab2
 {
     public partial class Form : System.Windows.Forms.Form
     {
-        int numbOfClicks;
+        int clickCount;
         Bitmap image;
         Turtle turtle;
         Grammar grammar;
@@ -16,7 +15,7 @@ namespace Lab2
         {
             InitializeComponent();
 
-            numbOfClicks = -1;
+            clickCount = -1;
             image = new Bitmap(pb.ClientRectangle.Width, pb.ClientRectangle.Height);
             turtle = new Turtle();
             grammar = new Grammar(Grammar.AXIOM, Grammar.RULE, Grammar.RULE_X, Grammar.RULE_Y, Grammar.ANGLE);
@@ -34,20 +33,20 @@ namespace Lab2
 
         private void btnBuild_Click(object sender, EventArgs e)
         {
-            if (numbOfClicks == -1)
+            if (clickCount == -1)
                 image = new Bitmap(pb.ClientRectangle.Width, pb.ClientRectangle.Height);
-            numbOfClicks++;
+            clickCount++;
 
-            if (numbOfClicks > Grammar.MAX_STEPS)
+            if (clickCount > Grammar.MAX_STEPS)
             {
                 MessageBox.Show("Максимальное доступное количество шагов: " + Grammar.MAX_STEPS + ".", "Предупреждение");
             }
             else
             {
                 pb.Refresh();
-                btnBuild.Text = "построить " + "(текущий шаг " + numbOfClicks + " )";
+                btnBuild.Text = "построить " + "(текущий шаг " + clickCount + " )";
 
-                grammar.CurrStep = numbOfClicks;
+                grammar.CurrStep = clickCount;
 
                 pb.Invalidate();
                 pb.Update();

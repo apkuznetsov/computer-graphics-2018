@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 
 namespace Lab4
@@ -15,7 +15,7 @@ namespace Lab4
                 {
                     currColor = image.GetPixel(row, col);
 
-                    byte grayCoeff = (byte)(currColor.R + .59 * currColor.G + .11 * currColor.B);
+                    byte grayCoeff = (byte)Math.Round(.299 * currColor.R + .587 * currColor.G + .114 * currColor.B);
 
                     image.SetPixel(row, col, Color.FromArgb(grayCoeff, grayCoeff, grayCoeff));
                 }
@@ -33,9 +33,9 @@ namespace Lab4
                 {
                     currColor = image.GetPixel(row, col);
 
-                    byte averageShads = (byte)((currColor.R));
+                    byte averageShades = (byte)((currColor.R));
 
-                    image.SetPixel(row, col, averageShads <= threshold ? Color.Black : Color.White);
+                    image.SetPixel(row, col, averageShades <= threshold ? Color.Black : Color.White);
                 }
             }
         }
@@ -53,16 +53,16 @@ namespace Lab4
                     i0j1 = image.GetPixel(row, col + 1);
                     i0j0 = image.GetPixel(row, col);
 
-                    gradedR = GetGradedR(i0j0.R, i1j0.R, i0j1.R, threshold);
-                    gradedG = GetGradedR(i0j0.G, i1j0.G, i0j1.G, threshold);
-                    gradedB = GetGradedR(i0j0.B, i1j0.B, i0j1.B, threshold);
+                    gradedR = GetGradedChannel(i0j0.R, i1j0.R, i0j1.R, threshold);
+                    gradedG = GetGradedChannel(i0j0.G, i1j0.G, i0j1.G, threshold);
+                    gradedB = GetGradedChannel(i0j0.B, i1j0.B, i0j1.B, threshold);
 
                     image.SetPixel(row, col, Color.FromArgb(gradedR, gradedG, gradedB));
                 }
             }
         }
 
-        private static byte GetGradedR(byte i0j0, byte i1j0, byte i0j1, int threshold)
+        private static byte GetGradedChannel(byte i0j0, byte i1j0, byte i0j1, int threshold)
         {
             int gradedR = (int)Math.Round(Math.Sqrt(Math.Pow(i1j0 - i0j0, 2) + Math.Pow(i0j1 - i0j0, 2)));
 

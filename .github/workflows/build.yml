@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches: [master, refactoring]
+  workflow_dispatch:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test web/Web.slnx -c Release
+
+  deploy:
+    needs: web
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish demos
+        run: |
+          set -e
+          dotnet publish web/Web.FractalTrees   -c Release -o /tmp/pub/fractals
+          dotnet publish web/Web.ImageProcessing -c Release -o /tmp/pub/images
+          dotnet publish web/Web.Painting       -c Release -o /tmp/pub/painting
+          mkdir -p site/lab-02-fractal-trees site/lab-04-image-processing site/lab-03-painting
+          cp -r /tmp/pub/fractals/wwwroot/. site/lab-02-fractal-trees/
+          cp -r /tmp/pub/images/wwwroot/.   site/lab-04-image-processing/
+          cp -r /tmp/pub/painting/wwwroot/. site/lab-03-painting/
+      - name: Landing page
+        run: |
+          cat > site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>computer-graphics-2018 &middot; demos</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+              li { margin: .5rem 0; }
+              a { text-decoration: none; }
+              a:hover { text-decoration: underline; }
+            </style>
+          </head>
+          <body>
+            <h1>Computer graphics labs (2018) &mdash; browser demos</h1>
+            <p>C# / Blazor WebAssembly ports of three coursework projects.
+               Original sources: <a href="https://github.com/apkuznetsov/computer-graphics-2018">repository</a>.</p>
+            <ul>
+              <li><a href="lab-02-fractal-trees/">Lab 2 &mdash; fractal trees (L-systems)</a></li>
+              <li><a href="lab-03-painting/">Lab 3 &mdash; painting primitives</a></li>
+              <li><a href="lab-04-image-processing/">Lab 4 &mdash; image processing</a></li>
+            </ul>
+          </body>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

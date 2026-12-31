@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using System.Drawing;
 
-namespace Lab
+namespace Lab3
 {
     public partial class Form : System.Windows.Forms.Form
     {
@@ -12,7 +12,7 @@ namespace Lab
             BresenhamLine,
             BresenhamCircle,
             CurveInParamWay,
-            ModedRecursivePrimingPaintAlg,
+            ModifiedRecursivePrimingPaintAlg,
             RecursivePrimingPaintAlg
         }
 
@@ -21,7 +21,6 @@ namespace Lab
 
         int pixelSize;
         Color pixelColor, oldPixelColor;
-        Pen pen;
 
         Tools tool;
         bool isDrawMode;
@@ -39,7 +38,6 @@ namespace Lab
 
             pixelSize = Drawing.MIN_PIXEL_SIZE;
             pixelColor = Drawing.DEFAULT_COLOR;
-            pen = new Pen(pixelColor, pixelSize);
 
             palette.BackColor = pixelColor;
             tsbBrush.Checked = true;
@@ -67,8 +65,8 @@ namespace Lab
             {
                 switch (tool)
                 {
-                    case Tools.ModedRecursivePrimingPaintAlg:
-                        Painting.PaintWithModedRecursivePrimingAlg(image, oldPixelColor, pixelColor, start.X, start.Y);
+                    case Tools.ModifiedRecursivePrimingPaintAlg:
+                        Painting.PaintWithModifiedRecursivePrimingAlg(image, oldPixelColor, pixelColor, start.X, start.Y);
                         pb.Image = image;
                         break;
 
@@ -146,7 +144,7 @@ namespace Lab
             tsbBresenhamLine.Checked = false;
             tsbBresenhamCircle.Checked = false;
             tsbCurveInParamWay.Checked = false;
-            tsbModedRecursivePrimingPaintAlg.Checked = false;
+            tsbModifiedRecursivePrimingPaintAlg.Checked = false;
 
             ToolStripButton tsbClicked = sender as ToolStripButton;
             tsbClicked.Checked = true;
@@ -159,7 +157,6 @@ namespace Lab
             {
                 palette.BackColor = colorDialog1.Color;
                 pixelColor = colorDialog1.Color;
-                pen = new Pen(pixelColor, pixelSize);
             }
         }
 
@@ -183,7 +180,7 @@ namespace Lab
             toolStrip_ClickedTool(sender);
         }
 
-        private void tsbModedRecursivePrimingPaintAlg_Click(object sender, EventArgs e)
+        private void tsbModifiedRecursivePrimingPaintAlg_Click(object sender, EventArgs e)
         {
             toolStrip_ClickedTool(sender);
         }
@@ -196,7 +193,6 @@ namespace Lab
         private void tsbCombobox_SelectedIndexChanged(object sender, EventArgs e)
         {
             pixelSize = int.Parse(toolStripCombobox.SelectedItem.ToString().Remove(1));
-            pen = new Pen(pixelColor, pixelSize);
         }
         #endregion
 

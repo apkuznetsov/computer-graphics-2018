@@ -45,10 +45,10 @@ namespace Lab2
             set
             {
                 if (value < 0)
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(value));
 
                 if (value > MAX_STEPS)
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(value));
 
                 currStep = value;
                 Code = Axiom;
